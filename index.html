@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>鹽行居 | 永康鹽行質感月租套房</title>
+    <meta name="description" content="台南永康鹽行核心商圈質感月租套房，提著行李即刻入居。獨洗獨曬、光纖網路、安全監控，南科新貴與大專學生首選。">
+
+    <!-- ============ PWA 設定 ============ -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d9488">
+    <meta name="background-color" content="#0f172a">
+
+    <!-- Android / 桌面瀏覽器 favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96x96.png">
+    <link rel="shortcut icon" href="icons/favicon.ico">
+
+    <!-- iOS / Safari 專屬 PWA 設定 -->
+    <link rel="apple-touch-icon" href="icons/icon-180x180.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="鹽行居">
+
+    <!-- 其他行動裝置瀏覽器 -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="鹽行居">
+    <meta name="msapplication-TileColor" content="#0d9488">
+    <meta name="msapplication-TileImage" content="icons/icon-144x144.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===== PWA / RWD：支援瀏海與圓角螢幕的安全區域 ===== */
+        body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            overflow-x: hidden;
+        }
+        #navbar {
+            padding-top: calc(env(safe-area-inset-top) + 1rem);
+        }
+        #navbar.py-2 {
+            padding-top: calc(env(safe-area-inset-top) + 0.5rem);
+        }
+
+        /* 以獨立視窗（standalone）模式啟動時的專屬樣式 */
+        @media all and (display-mode: standalone) {
+            #pwa-install-banner {
+                display: none !important;
+            }
+        }
+
+        /* 安裝提示橫幅 */
+        #pwa-install-banner {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-primary-500 text-white rounded-xl flex items-center justify-center text-xl shadow-lg transition-transform group-hover:scale-105">
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-white tracking-wider nav-text transition-colors">鹽行居</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#features" class="text-gray-200 hover:text-primary-400 font-medium nav-link transition-colors">特色設備</a>
+                    <a href="#rooms" class="text-gray-200 hover:text-primary-400 font-medium nav-link transition-colors">精選房型</a>
+                    <a href="#location" class="text-gray-200 hover:text-primary-400 font-medium nav-link transition-colors">周邊機能</a>
+                    <a href="#contact" class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-lg hover:shadow-primary-500/50 transform hover:-translate-y-0.5">預約看房</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary-400 focus:outline-none nav-text p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-2xl absolute w-full top-full left-0">
+            <div class="px-4 py-4 space-y-2 flex flex-col">
+                <a href="#features" class="mobile-link block px-4 py-3 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-lg font-medium">特色設備</a>
+                <a href="#rooms" class="mobile-link block px-4 py-3 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-lg font-medium">精選房型</a>
+                <a href="#location" class="mobile-link block px-4 py-3 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-lg font-medium">周邊機能</a>
+                <a href="#contact" class="mobile-link block px-4 py-3 mt-2 text-center bg-primary-500 text-white rounded-lg font-medium shadow">預約看房</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg min-h-screen flex items-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+            <div class="max-w-2xl">
+                <span class="inline-block py-1.5 px-4 rounded-full bg-primary-500/20 text-primary-200 backdrop-blur-md border border-primary-400/30 text-sm font-semibold tracking-wider mb-6">
+                    <i class="fa-solid fa-location-dot mr-1"></i> 台南永康 ｜ 鹽行核心商圈
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6 drop-shadow-xl">
+                    專屬您的質感空間<br>
+                    <span class="text-primary-300 font-light text-3xl md:text-4xl mt-2 block">提著行李，即刻入居。</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-10 font-light leading-relaxed max-w-lg drop-shadow-md">
+                    專為南科新貴、台南應大與南台科大學生打造的優質月租套房。極致生活機能，享受寧靜與便利的完美平衡。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#rooms" class="bg-primary-500 hover:bg-primary-600 text-white text-center px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-primary-500/50 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-key"></i> 查看空房
+                    </a>
+                    <a href="#location" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 text-center px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-map-location-dot"></i> 探索周邊
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce flex flex-col items-center text-white/50">
+            <span class="text-xs tracking-widest mb-2 font-medium">SCROLL</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary-600 font-bold tracking-wider text-sm mb-2">PREMIUM AMENITIES</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">不只是租屋，更是享受生活</h3>
+                <p class="text-gray-500 text-lg">
+                    我們提供最完善的硬體設施與貼心的管理服務，讓在外租屋的您也能感受到如家一般的安心與舒適。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">獨洗獨曬</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        多數房型配備獨立洗衣機與專屬陽台，衛生隱私有保障，衣服不再充滿別人的味道。
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">光纖網路</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        租金內含中華電信光纖網路及獨立 Wi-Fi，無論是遠距辦公、追劇、打遊戲都暢通無阻。
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">安全監控</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        大門採用感應式電子鎖，公共區域 24 小時高畫質監視系統，保障您的居住安全。
+                    </p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">垃圾代收</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        免追垃圾車！一樓設有專屬分類子母車，隨時可以丟垃圾，保持房間整潔輕鬆愜意。
+                    </p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">專屬車位</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        提供室內或遮雨棚機車停放區，愛車免受日曬雨淋。附近亦有多處汽車停車場可另租。
+                    </p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">一卡皮箱入住</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        附贈獨立筒床墊、日立一級變頻冷氣、雙門冰箱與系統衣櫃，享受高質感的居住體驗。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-primary-600 font-bold tracking-wider text-sm mb-2">ROOM TYPES</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">精選房型，滿足各式需求</h3>
+                    <p class="text-gray-500 text-lg">提供多種坪數選擇，真實呈現鹽行地區的高CP值物件。</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <span class="bg-orange-100 text-orange-700 text-sm font-semibold px-4 py-2 rounded-full flex items-center gap-2 border border-orange-200">
+                        <i class="fa-solid fa-fire"></i> 開學季熱門，請提前預約
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Room Card 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col group border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="溫馨單人套房" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-gray-900/80 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">約 6 坪</span>
+                            <span class="bg-primary-500/90 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">小資首選</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">溫馨單人套房</h4>
+                        <div class="text-primary-600 font-black text-2xl mb-4">
+                            $6,500 <span class="text-sm text-gray-400 font-normal">/ 月起</span>
+                        </div>
+                        <p class="text-gray-500 mb-6 flex-grow leading-relaxed text-sm">
+                            麻雀雖小五臟俱全，適合單身學生或小資族。配備單人加大床墊、書桌椅、個人小冰箱與全新變頻冷氣。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded-md"><i class="fa-solid fa-check text-primary-500 mr-1"></i>採光開窗</span>
+                            <span class="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded-md"><i class="fa-solid fa-check text-primary-500 mr-1"></i>獨立衛浴</span>
+                            <span class="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded-md"><i class="fa-solid fa-check text-primary-500 mr-1"></i>公共洗衣</span>
+                        </div>
+                        <a href="#contact" class="block w-full text-center border border-gray-200 hover:border-primary-500 text-gray-600 hover:text-white hover:bg-primary-500 font-semibold py-3 rounded-xl transition duration-300">
+                            預約看房
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Room Card 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col relative border-2 border-primary-500 group">
+                    <div class="absolute -right-12 top-6 bg-red-500 text-white text-xs font-bold px-12 py-1.5 rotate-45 shadow-md z-10">
+                        最搶手
+                    </div>
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1598928506311-c55dd18a38b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="陽光陽台大套房" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-gray-900/80 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">約 8.5 坪</span>
+                            <span class="bg-orange-500/90 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">獨洗獨曬</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">陽光陽台大套房</h4>
+                        <div class="text-primary-600 font-black text-2xl mb-4">
+                            $8,200 <span class="text-sm text-gray-400 font-normal">/ 月起</span>
+                        </div>
+                        <p class="text-gray-500 mb-6 flex-grow leading-relaxed text-sm">
+                            空間寬敞，配有專屬獨立陽台與個人洗衣機，完美保護個人隱私。配備雙人床墊、沙發區，生活質感滿分。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded-md"><i class="fa-solid fa-check text-primary-500 mr-1"></i>獨立陽台</span>
+                            <span class="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded-md"><i class="fa-solid fa-check text-primary-500 mr-1"></i>個人洗衣機</span>
+                            <span class="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded-md"><i class="fa-solid fa-check text-primary-500 mr-1"></i>乾濕分離</span>
+                        </div>
+                        <a href="#contact" class="block w-full text-center bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 rounded-xl transition duration-300 shadow-md">
+                            立即預約
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Room Card 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col group border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1f2d9368ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="精品商務雙人房" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-gray-900/80 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">約 9 坪</span>
+                            <span class="bg-blue-500/90 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">雙人入住</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">精品商務雙人房</h4>
+                        <div class="text-primary-600 font-black text-2xl mb-4">
+                            $9,500 <span class="text-sm text-gray-400 font-normal">/ 月起</span>
+                        </div>
+                        <p class="text-gray-500 mb-6 flex-grow leading-relaxed text-sm">
+                            大空間方正格局，質感木地板與大電視。非常適合兩人合租或尋求高品質住宿的南科上班族。可報稅入戶籍。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded-md"><i class="fa-solid fa-check text-primary-500 mr-1"></i>大電視</span>
+                            <span class="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded-md"><i class="fa-solid fa-check text-primary-500 mr-1"></i>木地板</span>
+                            <span class="text-xs text-gray-600 bg-gray-100 px-2.5 py-1 rounded-md"><i class="fa-solid fa-check text-primary-500 mr-1"></i>可租補</span>
+                        </div>
+                        <a href="#contact" class="block w-full text-center border border-gray-200 hover:border-primary-500 text-gray-600 hover:text-white hover:bg-primary-500 font-semibold py-3 rounded-xl transition duration-300">
+                            預約看房
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-10 text-center text-gray-500 text-sm max-w-3xl mx-auto bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                <ul class="text-left md:text-center space-y-1">
+                    <li><strong class="text-gray-700">租金包含：</strong>網路費、管理費、清潔費。水電費依獨立分表計費（水100/月，電5元/度，實際依台電公告調整）。</li>
+                    <li><strong class="text-gray-700">租屋規範：</strong>押金兩個月，租期最短為半年至一年。為維護居住品質，全棟 <strong class="text-red-500">禁菸</strong>。部分房型 <strong class="text-primary-600">可養貓</strong> (需簽訂寵物條款)。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <div class="order-2 lg:order-1 relative rounded-3xl overflow-hidden shadow-2xl h-[450px] lg:h-[600px] border-4 border-white">
+                    <!-- Placeholder Map Image -->
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="台南永康鹽行商圈" class="w-full h-full object-cover">
+                    
+                    <!-- Overlay Details -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/20 to-transparent flex flex-col justify-end p-8">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl text-white transform transition hover:-translate-y-1">
+                            <div class="font-bold flex items-center gap-2 mb-2 text-lg">
+                                <div class="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                永康區 鹽行核心商圈
+                            </div>
+                            <p class="text-sm text-gray-200">詳細地址將於預約看房時提供以保護現有房客隱私。(近中正北路 / 鹽洲二街)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-primary-600 font-bold tracking-wider text-sm mb-2">PRIME LOCATION</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">優越的地利之便<br>食衣住行育樂一手包辦</h3>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        位於台南永康鹽行商圈，鬧中取靜。步行即可抵達各大連鎖餐飲與便利商店。對於上班族與學生來說，不論是前往南科或鄰近的大專院校，交通都極度便利。
+                    </p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex items-start bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mt-1">
+                                <i class="fa-solid fa-graduation-cap text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-800">優質雙學區</h4>
+                                <p class="text-gray-500 text-sm mt-1">騎車前往「台南應用科技大學」僅需 3 分鐘、「南台科技大學」約 5 分鐘，學生通勤無負擔。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600 mt-1">
+                                <i class="fa-solid fa-car text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-800">交通樞紐，前進南科</h4>
+                                <p class="text-gray-500 text-sm mt-1">距國道一號永康交流道僅需 3 分鐘。經由北外環道路前往「南部科學園區(南科)」約 15-20 分鐘車程。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 mt-1">
+                                <i class="fa-solid fa-store text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-800">鹽行商圈機能滿載</h4>
+                                <p class="text-gray-500 text-sm mt-1">下樓即是中正北路商圈，鄰近麥當勞、星巴克、全聯福利中心與鹽行夜市。生活採買、宵夜覓食超級方便。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900 relative overflow-hidden">
+        <!-- Abstract Shapes -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
+            <div class="absolute -top-32 -left-32 w-[30rem] h-[30rem] rounded-full bg-primary-500 blur-[100px]"></div>
+            <div class="absolute top-1/2 right-0 w-[20rem] h-[20rem] rounded-full bg-blue-500 blur-[80px]"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">準備好搬進舒適的新家了嗎？</h2>
+            <p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">
+                好房不等人！如果您對我們的房型感興趣，歡迎隨時透過 LINE 或電話與我們聯絡預約看房。屋主自租，免收仲介費！
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-stretch gap-6">
+                <!-- Phone Contact -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl flex-1 hover:bg-white/15 transition-colors text-left flex flex-col justify-center">
+                    <p class="text-primary-300 text-sm font-bold mb-2 tracking-wider">電話聯絡看房</p>
+                    <p class="text-3xl font-black text-white flex items-center gap-3 mb-2">
+                        <i class="fa-solid fa-phone text-primary-500"></i> 0912-345-678
+                    </p>
+                    <p class="text-sm text-gray-400">李管家 | 聯絡時間：09:00 - 21:00</p>
+                </div>
+                
+                <!-- LINE Contact -->
+                <div class="bg-white p-8 rounded-3xl flex-1 text-left flex flex-col justify-center shadow-xl">
+                    <p class="text-gray-500 text-sm font-bold mb-2 tracking-wider">加入官方 LINE 諮詢</p>
+                    <p class="text-3xl font-black text-gray-800 flex items-center gap-3 mb-4">
+                        <i class="fa-brands fa-line text-[#00B900]"></i> @yanxing_room
+                    </p>
+                    <button onclick="copyLineID()" class="w-full bg-[#00B900] hover:bg-[#009900] text-white font-bold py-3 px-4 rounded-xl transition-colors inline-flex items-center justify-center gap-2 shadow-md">
+                        <i class="fa-regular fa-copy"></i> 複製 LINE ID
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-primary-600 text-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-house-chimney-window text-sm"></i>
+                    </div>
+                    <span class="font-bold text-xl text-gray-200 tracking-wider">鹽行居</span>
+                </div>
+                
+                <div class="flex space-x-6 text-sm">
+                    <a href="#features" class="hover:text-primary-400 transition">特色設備</a>
+                    <a href="#rooms" class="hover:text-primary-400 transition">精選房型</a>
+                    <a href="#location" class="hover:text-primary-400 transition">周邊機能</a>
+                </div>
+                
+                <div class="text-sm text-gray-500">
+                    &copy; 2026 鹽行居 Yanxing Monthly Suites. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PWA 安裝提示橫幅 -->
+    <div id="pwa-install-banner" class="fixed bottom-0 left-0 right-0 z-[110] hidden translate-y-full transition-transform duration-300 bg-gray-900 text-white shadow-2xl border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-primary-500 rounded-xl flex items-center justify-center text-xl flex-shrink-0 shadow-lg">
+                    <i class="fa-solid fa-house-chimney-window"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-sm sm:text-base">安裝「鹽行居」App</p>
+                    <p class="text-xs sm:text-sm text-gray-400">加入主畫面，快速查看空房與聯絡方式</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button id="pwa-install-btn" class="bg-primary-500 hover:bg-primary-600 text-white text-sm font-bold px-4 py-2 rounded-full transition-colors whitespace-nowrap">
+                    立即安裝
+                </button>
+                <button id="pwa-dismiss-btn" class="text-gray-400 hover:text-white p-2" aria-label="關閉">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Box (Replacing alert) -->
+    <div id="toast-modal" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 z-[100] hidden opacity-0 transition-all duration-300">
+        <div class="bg-gray-900 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 border border-gray-700">
+            <div class="w-10 h-10 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center text-lg">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-white">複製成功</h4>
+                <p class="text-sm text-gray-300">LINE ID 已複製，快去加入好友吧！</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const navTexts = document.querySelectorAll('.nav-text');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'shadow-md');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-2');
+                
+                // Change text color to dark for glass effect
+                navTexts.forEach(el => {
+                    el.classList.remove('text-white');
+                    el.classList.add('text-gray-800');
+                });
+                navLinks.forEach(el => {
+                    el.classList.remove('text-gray-200');
+                    el.classList.add('text-gray-600');
+                });
+            } else {
+                navbar.classList.remove('glass-nav', 'shadow-md');
+                navbar.classList.add('bg-transparent', 'py-4');
+                navbar.classList.remove('py-2');
+                
+                // Revert text color to white
+                navTexts.forEach(el => {
+                    el.classList.add('text-white');
+                    el.classList.remove('text-gray-800');
+                });
+                navLinks.forEach(el => {
+                    el.classList.add('text-gray-200');
+                    el.classList.remove('text-gray-600');
+                });
+            }
+        });
+
+        // Copy LINE ID Function with Custom Toast
+        function copyLineID() {
+            const lineID = "@yanxing_room";
+            
+            // Create a temporary input to copy from (Fallback approach for broader compatibility)
+            const tempInput = document.createElement("input");
+            tempInput.value = lineID;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            
+            try {
+                document.execCommand("copy");
+                showToast();
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+        
+        function showToast() {
+            const toast = document.getElementById('toast-modal');
+            toast.classList.remove('hidden');
+            
+            // Trigger reflow
+            void toast.offsetWidth;
+            
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+                
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 3000);
+        }
+
+        // ===================== PWA：註冊 Service Worker =====================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((reg) => {
+                        console.log('[PWA] Service Worker 註冊成功，範圍：', reg.scope);
+                    })
+                    .catch((err) => {
+                        console.error('[PWA] Service Worker 註冊失敗：', err);
+                    });
+            });
+        }
+
+        // ===================== PWA：自訂安裝提示橫幅 =====================
+        let deferredInstallPrompt = null;
+        const installBanner = document.getElementById('pwa-install-banner');
+        const installBtn = document.getElementById('pwa-install-btn');
+        const dismissBtn = document.getElementById('pwa-dismiss-btn');
+        const DISMISS_KEY = 'yanxing_pwa_install_dismissed';
+
+        function showInstallBanner() {
+            if (sessionStorage.getItem(DISMISS_KEY)) return;
+            installBanner.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                installBanner.classList.remove('translate-y-full');
+            });
+        }
+
+        function hideInstallBanner() {
+            installBanner.classList.add('translate-y-full');
+            setTimeout(() => installBanner.classList.add('hidden'), 300);
+        }
+
+        // 瀏覽器（多為 Android Chrome）觸發可安裝事件時，攔截預設提示，改用自訂橫幅
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            showInstallBanner();
+        });
+
+        installBtn?.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            console.log('[PWA] 使用者安裝選擇：', outcome);
+            deferredInstallPrompt = null;
+            hideInstallBanner();
+        });
+
+        dismissBtn?.addEventListener('click', () => {
+            sessionStorage.setItem(DISMISS_KEY, '1');
+            hideInstallBanner();
+        });
+
+        // 已成功安裝後，隱藏橫幅
+        window.addEventListener('appinstalled', () => {
+            hideInstallBanner();
+            console.log('[PWA] App 已成功安裝');
+        });
+    </script>
+</body>
+</html>
